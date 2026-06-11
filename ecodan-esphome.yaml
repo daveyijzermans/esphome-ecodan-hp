@@ -1,6 +1,8 @@
 substitutions:
-  name: ecodan-heatpump
-  friendlyName: Ecodan heatpump
+  name: ecodan
+  friendlyName: Ecodan
+  uart_rx_pin: "26"
+  uart_tx_pin: "32"
 
 # enable ota update via http request
 http_request:
@@ -18,8 +20,8 @@ api:
 #    key: !secret heatpump_encryption_key
 
 # uncomment if you have multiple esp running
-# esphome:
-#   name_add_mac_suffix: true
+esphome:
+  name_add_mac_suffix: false
 
 # external_components:
 # - source:
@@ -57,13 +59,13 @@ packages:
     url: https://github.com/gekkekoe/esphome-ecodan-hp/
     ref: main
     refresh: always
-    files: [ 
+    files: [
             confs/base.yaml,            # required
             confs/energy.yaml,            # required
             confs/cpu-monitoring.yaml,    # recommended
             confs/request-codes.yaml,   # disable if your unit does not support request codes (service menu)
             confs/auto-adaptive.yaml,    # recommended, define before board def
-            confs/esp32s3.yaml,         # confs/esp32.yaml, for regular board
+            confs/esp32.yaml,         # confs/esp32.yaml, for regular board
             confs/zone1.yaml,
             confs/server-control-z1.yaml,
             ## enable if you want to use zone 2
@@ -82,7 +84,7 @@ packages:
             # confs/ecodan-labels-pl.yaml,  # Polish
             confs/debug.yaml,
             confs/wifi.yaml,
-            confs/led.yaml,
+            # confs/led.yaml,
            ]
 
 logger:
